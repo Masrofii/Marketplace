@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="/" class="logo">Market<span class="dot">.</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Browse</a></li>
+      {% if session.user_id %}
+      <li><a href="{{ url_for('items.my_listings') }}">My Listings</a></li>
+      <li><a href="{{ url_for('orders.my_purchases') }}">My Purchases</a></li>
+      <li><a href="{{ url_for('orders.my_sales') }}">My Sales</a></li>
+      <li><a href="{{ url_for('auth.logout') }}">Logout</a></li>
+      {% else %}
+      <li><a href="{{ url_for('auth.login') }}">Login</a></li>
+      <li><a href="{{ url_for('auth.register') }}">Register</a></li>
+      {% endif %}
+    </ul>
+    {% if session.user_id %}
+    <a href="{{ url_for('items.new') }}" class="btn-hire">+ Sell Item</a>
+    {% else %}
+    <a href="{{ url_for('auth.login') }}" class="btn-hire">Get Started</a>
+    {% endif %}
+  </nav>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <div class="flash flash--{{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="logo">Market<span class="dot">.</span></span>
+      <p>A simple place to buy &amp; sell.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

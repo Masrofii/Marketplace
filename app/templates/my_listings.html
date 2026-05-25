@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-hero container">
+  <h1 class="page-title">My Listings</h1>
+  <a href="{{ url_for('items.new') }}" class="btn-primary btn-sm" style="margin-top:12px">+ Post New Item</a>
+</section>
+
+<section class="cards-grid container">
+  {% if items %}
+    {% for item in items %}
+    <a href="{{ url_for('items.detail', item_id=item.id) }}" class="project-card item-card {{ 'item-card--sold' if item.sold }}">
+      <div class="item-img">
+        {% if item.image_url %}
+          <img src="{{ item.image_url }}" alt="{{ item.title }}">
+        {% else %}
+          <div class="img-placeholder">📦</div>
+        {% endif %}
+      </div>
+      <div class="item-info">
+        <span class="tag">{{ item.category }}</span>
+        {% if item.sold %}<span class="badge badge-sold">Sold</span>{% endif %}
+        <h3>{{ item.title }}</h3>
+        <p class="item-price">SAR {{ "%.2f"|format(item.price) }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <p>You haven't posted anything yet. <a href="{{ url_for('items.new') }}">Post your first item!</a></p>
+    </div>
+  {% endif %}
+</section>
+
+{% endblock %}

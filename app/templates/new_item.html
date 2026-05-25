@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="container form-page">
+  <h1 class="page-title">Post an Item</h1>
+
+  <form class="card form-card" method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" name="title" required placeholder="e.g. iPhone 12 Pro Max">
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea name="description" rows="4" placeholder="Describe your item..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Price (SAR)</label>
+        <input type="number" name="price" required min="0" step="0.01" placeholder="0.00">
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select name="category">
+          <option value="Electronics">Electronics</option>
+          <option value="Clothes">Clothes</option>
+          <option value="Books">Books</option>
+          <option value="Furniture">Furniture</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Photo (optional)</label>
+      <input type="file" name="image" accept="image/*">
+    </div>
+    <button type="submit" class="btn-primary">Post Item →</button>
+  </form>
+</section>
+
+{% endblock %}

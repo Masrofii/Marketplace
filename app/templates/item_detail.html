@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="container detail-page">
+  <a href="/" class="back-link">← Back to listings</a>
+
+  <div class="detail-card card">
+    <div class="detail-img">
+      {% if item.image_url %}
+      <img src="{{ item.image_url }}" alt="{{ item.title }}">
+      {% else %}
+      <div class="img-placeholder img-placeholder--large">📦</div>
+      {% endif %}
+    </div>
+
+    <div class="detail-info">
+      <span class="tag">{{ item.category }}</span>
+      {% if item.sold %}
+      <span class="badge badge-sold">Sold</span>
+      {% endif %}
+      <h1 class="detail-title">{{ item.title }}</h1>
+      <p class="detail-price">SAR {{ "%.2f"|format(item.price) }}</p>
+      <p class="detail-desc">{{ item.description }}</p>
+      <p class="detail-seller">Seller: <strong>{{ item.seller.username }}</strong></p>
+
+      {# ── Owner controls ─────────────────────────────────────── #}
+      {% if session.user_id == item.user_id %}
+      {% if not item.sold %}
+      <form method="POST" action="{{ url_for('items.mark_sold', item_id=item.id) }}" style="margin-top:16px">
+        <button type="submit" class="btn-secondary">Mark as Sold</button>
+      </form>
+      {% endif %}
+
+      {# ── Buyer controls ─────────────────────────────────────── #}
+      {% elif session.user_id %}
+      {% if item.sold %}
+      <p class="order-notice order-notice--sold">This item has already been sold.</p>
+      {% elif pending_order %}
+      <div class="order-notice order-notice--pending">
+        <span class="badge badge-pending">⏳ Request Pending</span>
+        <p>You've already sent a purchase request. The seller will respond soon.</p>
+      </div>
+      {% else %}
+      <div class="buy-box" style="margin-top:20px">
+        <form method="POST" action="{{ url_for('orders.place', item_id=item.id) }}">
+          <label for="message" class="form-label">Message to seller <span style="opacity:.5">(optional)</span></label>
+          <textarea id="message" name="message" class="form-input" rows="3"
+            placeholder="Hi, I'm interested in this item..."></textarea>
+          <button type="submit" class="btn-primary" style="margin-top:10px">🛒 Request to Buy</button>
+        </form>
+      </div>
+      {% endif %}
+
+      {# ── Logged-out visitor ─────────────────────────────────── #}
+      {% else %}
+      <p class="order-notice" style="margin-top:16px">
+        <a href="{{ url_for('auth.login') }}">Login</a> to request to buy this item.
+      </p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

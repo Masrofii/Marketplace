@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-hero container">
+  <h1 class="page-title">Browse Listings</h1>
+
+  <form class="search-bar" method="GET" action="/">
+    <input type="text" name="q" placeholder="Search items..." value="{{ search }}">
+    <select name="category">
+      <option value="">All Categories</option>
+      <option value="Electronics" {{ 'selected' if category == 'Electronics' }}>Electronics</option>
+      <option value="Clothes"     {{ 'selected' if category == 'Clothes' }}>Clothes</option>
+      <option value="Books"       {{ 'selected' if category == 'Books' }}>Books</option>
+      <option value="Furniture"   {{ 'selected' if category == 'Furniture' }}>Furniture</option>
+      <option value="Other"       {{ 'selected' if category == 'Other' }}>Other</option>
+    </select>
+    <button type="submit" class="btn-primary btn-sm">Search</button>
+    {% if search or category %}
+      <a href="/" class="btn-secondary btn-sm">Clear</a>
+    {% endif %}
+  </form>
+</section>
+
+<section class="cards-grid container">
+  {% if items %}
+    {% for item in items %}
+    <a href="{{ url_for('items.detail', item_id=item.id) }}" class="project-card item-card">
+      <div class="item-img">
+        {% if item.image_url %}
+          <img src="{{ item.image_url }}" alt="{{ item.title }}">
+        {% else %}
+          <div class="img-placeholder">📦</div>
+        {% endif %}
+      </div>
+      <div class="item-info">
+        <span class="tag tag--category">{{ item.category }}</span>
+        <h3>{{ item.title }}</h3>
+        <p class="item-price">SAR {{ "%.2f"|format(item.price) }}</p>
+        <p class="item-desc">{{ item.description[:80] }}{% if item.description|length > 80 %}...{% endif %}</p>
+      </div>
+    </a>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <p>No items found. <a href="{{ url_for('items.new') }}">Be the first to post!</a></p>
+    </div>
+  {% endif %}
+</section>
+
+{% endblock %}

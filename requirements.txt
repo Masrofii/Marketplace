@@ -1,0 +1,7 @@
+# Packages That I used in this project ( To install them just type pip install -r requirements.txt ) 0_0
+flask
+pymysql
+sqlalchemy
+flask-sqlalchemy
+cloudinary
+cryptography

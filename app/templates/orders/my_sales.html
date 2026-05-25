@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-hero container">
+    <h1 class="page-title">My Sales</h1>
+    <p class="page-sub">Incoming purchase requests for your listings</p>
+</section>
+
+<section class="container orders-section">
+    {% if orders %}
+    <div class="orders-list">
+        {% for order in orders %}
+        <div class="order-card card">
+            <div class="order-item-img">
+                {% if order.item.image_url %}
+                <img src="{{ order.item.image_url }}" alt="{{ order.item.title }}">
+                {% else %}
+                <div class="img-placeholder">📦</div>
+                {% endif %}
+            </div>
+
+            <div class="order-details">
+                <a href="{{ url_for('items.detail', item_id=order.item.id) }}" class="order-item-title">
+                    {{ order.item.title }}
+                </a>
+                <p class="order-price">SAR {{ "%.2f"|format(order.item.price) }}</p>
+                <p class="order-meta">Buyer: <strong>{{ order.buyer.username }}</strong></p>
+                {% if order.message %}
+                <p class="order-message">"{{ order.message }}"</p>
+                {% endif %}
+                <p class="order-date">Received: {{ order.created_at.strftime('%b %d, %Y') }}</p>
+            </div>
+
+            <div class="order-status-col">
+                {% if order.status == 'pending' %}
+                <span class="badge badge-pending">⏳ Pending</span>
+                <div class="order-actions">
+                    <form method="POST" action="{{ url_for('orders.accept', order_id=order.id) }}"
+                        style="display:inline">
+                        <button class="btn-primary btn-sm">✅ Accept</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('orders.reject', order_id=order.id) }}"
+                        style="display:inline">
+                        <button class="btn-danger btn-sm">❌ Reject</button>
+                    </form>
+                </div>
+
+                {% elif order.status == 'accepted' %}
+                <span class="badge badge-accepted">✅ Accepted</span>
+                <div class="order-actions">
+                    <form method="POST" action="{{ url_for('orders.complete', order_id=order.id) }}">
+                        <button class="btn-success btn-sm">🎉 Mark as Complete</button>
+                    </form>
+                </div>
+
+                {% elif order.status == 'completed' %}
+                <span class="badge badge-completed">🎉 Completed</span>
+
+                {% elif order.status == 'rejected' %}
+                <span class="badge badge-rejected">❌ Rejected</span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No purchase requests yet. <a href="{{ url_for('items.new') }}">Post an item</a> to start selling!</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}
